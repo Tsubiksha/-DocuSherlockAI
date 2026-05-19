@@ -1,93 +1,129 @@
-DocuSherlock AI
-AI-Powered Multi-User RAG PDF Assistant
+# 🚀 DocuSherlock AI
 
-DocuSherlock AI is a production-style Retrieval-Augmented Generation (RAG) application that allows users to upload PDFs, organize them into collections, perform semantic search, and interact with AI using local Ollama models.
+## 📄 AI-Powered Multi-User RAG PDF Assistant
 
-The system combines:
+DocuSherlock AI is a production-style **Retrieval-Augmented Generation (RAG)** application that allows users to:
 
-FastAPI backend
-React frontend
-ChromaDB vector database
-Ollama local LLMs
-Hybrid semantic retrieval
-JWT authentication
-SQLite relational database
+✅ Upload PDFs  
+✅ Organize documents into collections  
+✅ Perform semantic search  
+✅ Ask AI questions from documents  
+✅ Retrieve source citations  
+✅ Maintain chat history  
 
-The application behaves like a ChatGPT-style AI document assistant with citation-based answers.
+The system behaves like a **ChatGPT-style AI document assistant** powered by local Ollama models and semantic retrieval.
 
-Features
-Authentication System
-User Signup/Login
-JWT-based authentication
-Password hashing with bcrypt
-Protected routes
-Document Management
-Upload multiple PDFs
-Organize PDFs into collections
-Delete and manage documents
-Automatic PDF indexing
-AI-Powered RAG Chat
-Ask questions from uploaded PDFs
-AI answers grounded using document context
-Source citations with filename and page number
-Chat history persistence
-Multiple chat sessions
-Semantic Search
-Meaning-based semantic retrieval
-Keyword search
-Hybrid search
-Similarity score filtering
-Collection/document filtering
-Vector Database
-ChromaDB vector storage
-Cosine similarity search
-Metadata filtering
-Persistent local vector database
-Ollama AI Integration
+---
 
-Supports local CPU-friendly models:
+# ✨ Features
 
-Model	Purpose
-llama3.2:3b	Main RAG chatbot
-phi3:mini	Fast fallback model
-qwen2.5-coder:3b	Coding/document tasks
-nomic-embed-text	Embedding generation
-Technology Stack
-Frontend
-React + Vite
-React Router DOM
-Axios
-TailwindCSS
-Lucide React Icons
-Backend
-FastAPI
-SQLAlchemy ORM
-SQLite
-JWT Authentication
-Pydantic
-PyMuPDF
-httpx
-AI & Retrieval
-Ollama
-ChromaDB
-nomic-embed-text embeddings
-Hybrid Retrieval
-Cosine Similarity Search
-System Architecture
+## 🔐 Authentication System
+- JWT-based Authentication
+- User Signup/Login
+- Protected Routes
+- Secure Password Hashing using bcrypt
+
+---
+
+## 📂 Document Management
+- Upload Multiple PDFs
+- Organize PDFs into Collections
+- Automatic PDF Indexing
+- Delete & Manage Documents
+
+---
+
+## 🤖 AI-Powered RAG Chat
+- Ask Questions from Uploaded PDFs
+- Context-Aware AI Responses
+- Citation-Based Answers
+- Multiple Chat Sessions
+- Persistent Chat History
+
+---
+
+## 🔎 Semantic Search
+- Meaning-Based Search
+- Keyword Search
+- Hybrid Retrieval
+- Similarity Score Filtering
+- Collection & Document Filtering
+
+---
+
+## 🧠 Vector Database
+- ChromaDB Vector Storage
+- Cosine Similarity Search
+- Metadata-Based Filtering
+- Persistent Local Vector Database
+
+---
+
+## 🦙 Ollama AI Integration
+
+| Model | Purpose |
+|---|---|
+| `llama3.2:3b` | Main RAG Chat Model |
+| `phi3:mini` | Fast Fallback Model |
+| `qwen2.5-coder:3b` | Coding/Technical Tasks |
+| `nomic-embed-text` | Embedding Generation |
+
+---
+
+# 🛠️ Technology Stack
+
+## Frontend
+- React + Vite
+- React Router DOM
+- Axios
+- TailwindCSS
+- Lucide React Icons
+
+---
+
+## Backend
+- FastAPI
+- SQLAlchemy ORM
+- SQLite
+- JWT Authentication
+- Pydantic
+- PyMuPDF
+- httpx
+
+---
+
+## AI & Retrieval
+- Ollama
+- ChromaDB
+- nomic-embed-text Embeddings
+- Hybrid Retrieval
+- Cosine Similarity Search
+
+---
+
+# 🏗️ System Architecture
+
+```text
 User Query
-   ↓
+    ↓
 React Frontend
-   ↓
+    ↓
 FastAPI Backend
-   ↓
+    ↓
 RAG Pipeline
-   ↓
+    ↓
 ChromaDB Semantic Retrieval
-   ↓
+    ↓
 Ollama LLM Generation
-   ↓
+    ↓
 AI Response + Citations
-Project Structure
+```
+
+---
+
+# 📁 Project Structure
+
+```bash
 chatbot/
 │
 ├── backend/
@@ -111,22 +147,34 @@ chatbot/
 │
 ├── README.md
 └── .gitignore
-Chunking Strategy
+```
 
-The project uses advanced chunking techniques:
+---
 
-Page-aware chunking
-Paragraph-first splitting
-Sentence fallback splitting
-Character-based chunking
-Overlapping chunks
-Chunk Configuration
+# ✂️ Chunking Strategy
+
+The system uses advanced chunking techniques:
+
+- ✅ Page-Aware Chunking
+- ✅ Paragraph-First Splitting
+- ✅ Sentence Fallback Splitting
+- ✅ Character-Based Chunking
+- ✅ Overlapping Chunks
+
+## ⚙️ Chunk Configuration
+
+```env
 CHUNK_SIZE=900
 CHUNK_OVERLAP=150
-ChromaDB Metadata
+```
 
-Each vector stores metadata:
+---
 
+# 🧬 ChromaDB Metadata
+
+Each vector stores metadata like:
+
+```json
 {
   "user_id": 1,
   "collection_id": 2,
@@ -135,26 +183,31 @@ Each vector stores metadata:
   "page_number": 4,
   "chunk_index": 12
 }
-Semantic Search Modes
-Semantic Search
+```
 
+---
+
+# 🔍 Search Modes
+
+## Semantic Search
 Uses vector similarity embeddings.
 
-Keyword Search
+## Keyword Search
+Uses exact text matching.
 
-Uses direct text matching.
-
-Hybrid Search
-
+## Hybrid Search
 Combines:
+- Semantic Retrieval
+- Keyword Ranking
+- Reranking
 
-semantic retrieval
-keyword ranking
-reranking
-Environment Variables
+---
 
-Create a .env file inside backend/
+# ⚙️ Environment Variables
 
+Create a `.env` file inside `backend/`
+
+```env
 APP_NAME=DocuSherlock AI
 
 DEFAULT_OLLAMA_MODEL=llama3.2:3b
@@ -184,20 +237,39 @@ RETRIEVAL_TOP_K=8
 LOW_CONFIDENCE_THRESHOLD=0.55
 
 WEB_SEARCH_ENABLED=true
-Installation Guide
-1. Clone Repository
+```
+
+---
+
+# 🚀 Installation Guide
+
+# 1️⃣ Clone Repository
+
+```bash
 git clone https://github.com/YOUR_USERNAME/DocuSherlockAI.git
+
 cd DocuSherlockAI
-2. Install Ollama
+```
+
+---
+
+# 2️⃣ Install Ollama
 
 Download Ollama:
 
-Windows: https://ollama.com/download
+🔗 https://ollama.com/download
 
-After installation verify:
+Verify installation:
 
+```bash
 ollama list
-3. Pull Required Models
+```
+
+---
+
+# 3️⃣ Pull Required Models
+
+```bash
 ollama pull llama3.2:3b
 
 ollama pull phi3:mini
@@ -205,140 +277,196 @@ ollama pull phi3:mini
 ollama pull qwen2.5-coder:3b
 
 ollama pull nomic-embed-text
-4. Backend Setup
+```
+
+---
+
+# 4️⃣ Backend Setup
 
 Move to backend:
 
+```bash
 cd backend
+```
 
 Create virtual environment:
 
+```bash
 python -m venv .venv
+```
 
-Activate environment:
+Activate virtual environment (Windows):
 
-Windows
+```bash
 .venv\Scripts\activate
+```
 
 Install dependencies:
 
+```bash
 pip install -r requirements.txt
-5. Run Backend
+```
+
+---
+
+# 5️⃣ Run Backend
+
+```bash
 uvicorn app.main:app --reload
+```
 
-Backend runs at:
+Backend URL:
 
+```text
 http://127.0.0.1:8000
+```
 
-Swagger docs:
+Swagger API Docs:
 
+```text
 http://127.0.0.1:8000/docs
-6. Frontend Setup
+```
+
+---
+
+# 6️⃣ Frontend Setup
 
 Move to frontend:
 
+```bash
 cd frontend
+```
 
-Install packages:
+Install dependencies:
 
+```bash
 npm install
+```
 
 Run frontend:
 
+```bash
 npm run dev
+```
 
-Frontend runs at:
+Frontend URL:
 
+```text
 http://localhost:5173
-How The RAG Pipeline Works
-Step 1
+```
 
-User uploads PDF.
+---
 
-Step 2
+# 🔄 How The RAG Pipeline Works
 
-PDF text extracted using PyMuPDF.
+## Step 1
+📄 User uploads PDF
 
-Step 3
+## Step 2
+📝 PDF text extracted using PyMuPDF
 
-Text split into chunks.
+## Step 3
+✂️ Text split into chunks
 
-Step 4
+## Step 4
+🧠 Embeddings generated using `nomic-embed-text`
 
-Embeddings generated using:
+## Step 5
+🗂️ Vectors stored in ChromaDB
 
-nomic-embed-text
-Step 5
+## Step 6
+❓ User asks question
 
-Vectors stored in ChromaDB.
+## Step 7
+🔎 Relevant chunks retrieved
 
-Step 6
+## Step 8
+🤖 Ollama generates grounded response
 
-User asks question.
+## Step 9
+📚 Chatbot returns:
+- AI Answer
+- Citations
+- Source Pages
 
-Step 7
+---
 
-Relevant chunks retrieved using semantic similarity.
+# 📌 Sample Features
 
-Step 8
+## 💬 Chat Features
+- New Chat
+- Rename Chat
+- Delete Chat
+- Chat History
+- Mode Selection
 
-Ollama generates grounded response.
+---
 
-Step 9
+## 🔍 Search Features
+- Semantic Search
+- Hybrid Retrieval
+- Similarity Filtering
+- PDF Source Preview
 
-Chatbot returns:
+---
 
-AI answer
-citations
-source pages
-Sample Features
-Chat Features
-New Chat
-Rename Chat
-Delete Chat
-Chat History
-Mode Selection
-Search Features
-Semantic Search
-Hybrid Retrieval
-Similarity Filtering
-PDF Source Preview
-Settings Features
-Model Selection
-Temperature Control
-Similarity Threshold
-Retrieval Configuration
-Future Enhancements
-Multi-format document support
-OCR support
-Real-time streaming responses
-GPU acceleration
-Multi-modal RAG
-Cloud deployment
-Team workspaces
-Security Features
-JWT authentication
-Password hashing
-User-isolated vector filtering
-Protected APIs
-Metadata-based retrieval filtering
-Performance Optimizations
-Recursive chunking
-Overlapping chunks
-Top-K retrieval
-Reranking
-Hybrid retrieval
-Persistent vector database
-Author
-Subiksha T
+## ⚙️ Settings Features
+- Model Selection
+- Temperature Control
+- Similarity Threshold
+- Retrieval Configuration
+
+---
+
+# 🔐 Security Features
+
+- JWT Authentication
+- Password Hashing
+- Protected APIs
+- User-Isolated Vector Filtering
+- Metadata-Based Retrieval Security
+
+---
+
+# ⚡ Performance Optimizations
+
+- Recursive Chunking
+- Overlapping Chunks
+- Top-K Retrieval
+- Hybrid Retrieval
+- Persistent Vector Database
+- Reranking
+
+---
+
+# 🚧 Future Enhancements
+
+- OCR Support
+- Multi-format Documents
+- GPU Acceleration
+- Multi-modal RAG
+- Real-time Streaming
+- Team Workspaces
+- Cloud Deployment
+
+---
+
+# 👩‍💻 Author
+
+## Subiksha T
 
 AI/ML & Full Stack Developer
 
-Built as a production-style local RAG application using:
+Built using:
+- FastAPI
+- React
+- Ollama
+- ChromaDB
+- Semantic Retrieval
+- Local LLMs
 
-FastAPI
-React
-Ollama
-ChromaDB
-Semantic Retrieval
-Local LLMs
+---
+
+# ⭐ License
+
+This project is for educational and learning purposes.
